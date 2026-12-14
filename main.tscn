@@ -1,0 +1,347 @@
+[gd_scene format=3 uid="uid://beaipmax61t8o"]
+
+[ext_resource type="Theme" uid="uid://l3vpeu85dhxt" path="res://main_theme.tres" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://qi52q1gfelm2" path="res://main.gd" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://dbfda1trh6xhr" path="res://burner_slot.tscn" id="3_h2yge"]
+[ext_resource type="AudioStream" uid="uid://qsfv2dopor26" path="res://sounds/click_sound.wav" id="4_click"]
+[ext_resource type="AudioStream" uid="uid://b6kikfflybmtv" path="res://sounds/dialup.wav" id="5_dial"]
+[ext_resource type="AudioStream" uid="uid://cqymd8vg6mjvg" path="res://sounds/backgound sound start 21 secs.mp3" id="6_music"]
+[ext_resource type="AudioStream" uid="uid://kt7p1fvnjelf" path="res://sounds/popup-sound.wav" id="7_popup"]
+[ext_resource type="AudioStream" uid="uid://he34okcniwru" path="res://sounds/new_win.mp3" id="8_win"]
+
+[node name="Main" type="Control" unique_id=1934294368]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_ig7tw")
+script = ExtResource("2_0xm2m")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1102655840]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.078431375, 0.03137255, 0.043137256, 1)
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=801853007]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="MainLayout" type="VBoxContainer" parent="Margin" unique_id=1711396641]
+layout_mode = 2
+
+[node name="TopBar" type="PanelContainer" parent="Margin/MainLayout" unique_id=312272057]
+layout_mode = 2
+
+[node name="TopRow" type="HBoxContainer" parent="Margin/MainLayout/TopBar" unique_id=1381873139]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="Margin/MainLayout/TopBar/TopRow" unique_id=253849119]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "DiscMail '99"
+
+[node name="DayLabel" type="Label" parent="Margin/MainLayout/TopBar/TopRow" unique_id=533653628]
+unique_name_in_owner = true
+layout_mode = 2
+text = "[Day: 1/5]"
+
+[node name="MoneyLabel" type="Label" parent="Margin/MainLayout/TopBar/TopRow" unique_id=1177627340]
+unique_name_in_owner = true
+layout_mode = 2
+text = "[$40 / $400]"
+
+[node name="DiscsLabel" type="Label" parent="Margin/MainLayout/TopBar/TopRow" unique_id=613059151]
+unique_name_in_owner = true
+layout_mode = 2
+text = "[Discs: 10]"
+
+[node name="DayTimerLabel" type="Label" parent="Margin/MainLayout/TopBar/TopRow" unique_id=42177858]
+unique_name_in_owner = true
+layout_mode = 2
+text = "[Mail: 60s]"
+
+[node name="Columns" type="HBoxContainer" parent="Margin/MainLayout" unique_id=505582937]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BrowserPanel" type="PanelContainer" parent="Margin/MainLayout/Columns" unique_id=1318602489]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BrowserVBox" type="VBoxContainer" parent="Margin/MainLayout/Columns/BrowserPanel" unique_id=1759624725]
+layout_mode = 2
+
+[node name="BrowserHeader" type="Label" parent="Margin/MainLayout/Columns/BrowserPanel/BrowserVBox" unique_id=1060248807]
+layout_mode = 2
+text = "[ INCOMING ORDERS ]"
+
+[node name="OrderList" type="VBoxContainer" parent="Margin/MainLayout/Columns/BrowserPanel/BrowserVBox" unique_id=612574165]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="DeskPanel" type="PanelContainer" parent="Margin/MainLayout/Columns" unique_id=619491007]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Margin/MainLayout/Columns/DeskPanel" unique_id=64609836]
+layout_mode = 2
+
+[node name="DeskHeader" type="Label" parent="Margin/MainLayout/Columns/DeskPanel/VBoxContainer" unique_id=1919709669]
+layout_mode = 2
+text = "[ YOUR COLLECTION & BURNER ]"
+
+[node name="HintLabel" type="Label" parent="Margin/MainLayout/Columns/DeskPanel/VBoxContainer" unique_id=468497701]
+unique_name_in_owner = true
+layout_mode = 2
+text = ">> Pick a title that an order wants."
+autowrap_mode = 3
+
+[node name="SelectedLabel" type="Label" parent="Margin/MainLayout/Columns/DeskPanel/VBoxContainer" unique_id=62964330]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Selected Master: none"
+
+[node name="CollectionGrid" type="GridContainer" parent="Margin/MainLayout/Columns/DeskPanel/VBoxContainer" unique_id=335652031]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 2
+
+[node name="ReadyLabel" type="Label" parent="Margin/MainLayout/Columns/DeskPanel/VBoxContainer" unique_id=1768165091]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Ready to Ship: None"
+autowrap_mode = 3
+
+[node name="BurnerBox" type="VBoxContainer" parent="Margin/MainLayout/Columns/DeskPanel/VBoxContainer" unique_id=291610741]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="BurnerSlot1" parent="Margin/MainLayout/Columns/DeskPanel/VBoxContainer/BurnerBox" unique_id=447001153 instance=ExtResource("3_h2yge")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="LockedBurner" type="PanelContainer" parent="Margin/MainLayout/Columns/DeskPanel/VBoxContainer/BurnerBox" unique_id=602030914]
+layout_mode = 2
+
+[node name="LockedVBox" type="VBoxContainer" parent="Margin/MainLayout/Columns/DeskPanel/VBoxContainer/BurnerBox/LockedBurner" unique_id=1130960751]
+layout_mode = 2
+
+[node name="LockedLabel" type="Label" parent="Margin/MainLayout/Columns/DeskPanel/VBoxContainer/BurnerBox/LockedBurner/LockedVBox" unique_id=574459315]
+layout_mode = 2
+text = "DRIVE B [LOCKED]"
+
+[node name="LockedBtn" type="Button" parent="Margin/MainLayout/Columns/DeskPanel/VBoxContainer/BurnerBox/LockedBurner/LockedVBox" unique_id=506152916]
+layout_mode = 2
+disabled = true
+text = "UNAVAILABLE"
+
+[node name="OrderSpawnTimer" type="Timer" parent="." unique_id=1867408688]
+unique_name_in_owner = true
+wait_time = 4.0
+autostart = true
+
+[node name="DayTimer" type="Timer" parent="." unique_id=1637629192]
+unique_name_in_owner = true
+autostart = true
+
+[node name="PopupTimer" type="Timer" parent="." unique_id=818146700]
+unique_name_in_owner = true
+wait_time = 12.0
+autostart = true
+
+[node name="AdShield" type="Control" parent="." unique_id=326297271]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PopupAd" type="PanelContainer" parent="." unique_id=137440106]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 0
+offset_left = 100.0
+offset_top = 100.0
+offset_right = 420.0
+offset_bottom = 220.0
+theme_type_variation = &"OverlayPanel"
+
+[node name="AdVBox" type="VBoxContainer" parent="PopupAd" unique_id=1535213340]
+layout_mode = 2
+
+[node name="AdHeader" type="HBoxContainer" parent="PopupAd/AdVBox" unique_id=611514949]
+layout_mode = 2
+
+[node name="AdTitle" type="Label" parent="PopupAd/AdVBox/AdHeader" unique_id=20262311]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "NETSCAPE_AD.EXE"
+
+[node name="CloseAdBtn" type="Button" parent="PopupAd/AdVBox/AdHeader" unique_id=1531384020]
+unique_name_in_owner = true
+layout_mode = 2
+text = "X"
+
+[node name="AdBody" type="Label" parent="PopupAd/AdVBox" unique_id=1432573376]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ShopOverlay" type="CenterContainer" parent="." unique_id=1587269451]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ShopPanel" type="PanelContainer" parent="ShopOverlay" unique_id=1744920457]
+layout_mode = 2
+theme_type_variation = &"OverlayPanel"
+
+[node name="ShopVBox" type="VBoxContainer" parent="ShopOverlay/ShopPanel" unique_id=931769088]
+layout_mode = 2
+
+[node name="ShopHeader" type="Label" parent="ShopOverlay/ShopPanel/ShopVBox" unique_id=1466897927]
+layout_mode = 2
+text = "[ END OF DAY SHOP ]"
+
+[node name="ShopMoneyLabel" type="Label" parent="ShopOverlay/ShopPanel/ShopVBox" unique_id=1252475814]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ShopItems" type="VBoxContainer" parent="ShopOverlay/ShopPanel/ShopVBox" unique_id=2016736725]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="NextDayBtn" type="Button" parent="ShopOverlay/ShopPanel/ShopVBox" unique_id=1416665073]
+unique_name_in_owner = true
+layout_mode = 2
+text = "START NEXT DAY >>"
+
+[node name="StartOverlay" type="CenterContainer" parent="." unique_id=1716131954]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StartPanel" type="PanelContainer" parent="StartOverlay" unique_id=1552420378]
+layout_mode = 2
+theme_type_variation = &"OverlayPanel"
+
+[node name="StartVBox" type="VBoxContainer" parent="StartOverlay/StartPanel" unique_id=2049096486]
+layout_mode = 2
+
+[node name="StartText" type="Label" parent="StartOverlay/StartPanel/StartVBox" unique_id=1692425649]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="StartBtn" type="Button" parent="StartOverlay/StartPanel/StartVBox" unique_id=2138445982]
+unique_name_in_owner = true
+layout_mode = 2
+text = "CONNECT (START)"
+
+[node name="EndOverlay" type="CenterContainer" parent="." unique_id=2119785180]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EndPanel" type="PanelContainer" parent="EndOverlay" unique_id=405046386]
+layout_mode = 2
+theme_type_variation = &"OverlayPanel"
+
+[node name="EndVBox" type="VBoxContainer" parent="EndOverlay/EndPanel" unique_id=1043957307]
+layout_mode = 2
+
+[node name="EndTitle" type="Label" parent="EndOverlay/EndPanel/EndVBox" unique_id=1858367150]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="EndStats" type="Label" parent="EndOverlay/EndPanel/EndVBox" unique_id=1371794871]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="RestartBtn" type="Button" parent="EndOverlay/EndPanel/EndVBox" unique_id=778598333]
+unique_name_in_owner = true
+layout_mode = 2
+text = "REBOOT SYSTEM"
+
+[node name="SfxClick" type="AudioStreamPlayer" parent="." unique_id=1637438501]
+unique_name_in_owner = true
+stream = ExtResource("4_click")
+
+[node name="LoadingOverlay" type="CenterContainer" parent="." unique_id=1550889004]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LoadingPanel" type="PanelContainer" parent="LoadingOverlay" unique_id=917203614]
+layout_mode = 2
+theme_type_variation = &"OverlayPanel"
+
+[node name="LoadingVBox" type="VBoxContainer" parent="LoadingOverlay/LoadingPanel" unique_id=1176607565]
+layout_mode = 2
+
+[node name="LoadingLabel" type="Label" parent="LoadingOverlay/LoadingPanel/LoadingVBox" unique_id=2069369729]
+unique_name_in_owner = true
+layout_mode = 2
+text = "DIALING 56K MODEM..."
+
+[node name="LoadingBar" type="ProgressBar" parent="LoadingOverlay/LoadingPanel/LoadingVBox" unique_id=1344425943]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(420, 24)
+layout_mode = 2
+show_percentage = false
+
+[node name="SfxDialup" type="AudioStreamPlayer" parent="." unique_id=851381269]
+unique_name_in_owner = true
+stream = ExtResource("5_dial")
+
+[node name="BgMusic" type="AudioStreamPlayer" parent="." unique_id=1565528687]
+unique_name_in_owner = true
+stream = ExtResource("6_music")
+volume_db = -14.0
+
+[node name="SfxPopup" type="AudioStreamPlayer" parent="." unique_id=524340725]
+unique_name_in_owner = true
+stream = ExtResource("7_popup")
+
+[node name="SfxWin" type="AudioStreamPlayer" parent="." unique_id=1500285317]
+unique_name_in_owner = true
+stream = ExtResource("8_win")
+
+[connection signal="timeout" from="OrderSpawnTimer" to="." method="_on_order_spawn_timer_timeout"]

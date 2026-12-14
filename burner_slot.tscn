@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://dbfda1trh6xhr"]
+
+[ext_resource type="Script" uid="uid://bp31tee3n0ac7" path="res://burner_slot.gd" id="1_j0smr"]
+[ext_resource type="AudioStream" path="res://sounds/cd_burning.wav" id="2_burn"]
+
+[node name="BurnerSlot" type="PanelContainer" unique_id=447001153]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_j0smr")
+
+[node name="VBox" type="VBoxContainer" parent="." unique_id=1785930339]
+layout_mode = 2
+
+[node name="StatusLabel" type="Label" parent="VBox" unique_id=742886876]
+unique_name_in_owner = true
+layout_mode = 2
+text = "DRIVE A: IDLE"
+
+[node name="BurnBar" type="ProgressBar" parent="VBox" unique_id=947021762]
+unique_name_in_owner = true
+layout_mode = 2
+show_percentage = false
+
+[node name="BufferRow" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+
+[node name="BufferLabel" type="Label" parent="VBox/BufferRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+text = "BUFFER 100%"
+
+[node name="BufferBar" type="ProgressBar" parent="VBox/BufferRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 100.0
+show_percentage = false
+
+[node name="ButtonRow" type="HBoxContainer" parent="VBox" unique_id=1074116774]
+layout_mode = 2
+
+[node name="Burn2xBtn" type="Button" parent="VBox/ButtonRow" unique_id=272719969]
+unique_name_in_owner = true
+layout_mode = 2
+text = "2x: 8s, SAFE"
+
+[node name="Burn8xBtn" type="Button" parent="VBox/ButtonRow" unique_id=863564557]
+unique_name_in_owner = true
+layout_mode = 2
+text = "8x: 3s, MAY JAM"
+
+[node name="StabilizeBtn" type="Button" parent="VBox/ButtonRow" unique_id=1280285069]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "! STABILIZE !"
+
+[node name="SfxBurn" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("2_burn")

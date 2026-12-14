@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://6w7t0341uixm"]
+
+[ext_resource type="Script" uid="uid://b2sum2msq75xr" path="res://order_card.gd" id="1_5yx2q"]
+
+[node name="OrderCard" type="PanelContainer" unique_id=1932699269]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_5yx2q")
+
+[node name="VBox" type="VBoxContainer" parent="." unique_id=1612764057]
+layout_mode = 2
+
+[node name="OrderTitle" type="Label" parent="VBox" unique_id=1905965696]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TopRow" type="HBoxContainer" parent="VBox" unique_id=1320877268]
+layout_mode = 2
+
+[node name="OrderPay" type="Label" parent="VBox/TopRow" unique_id=1686708986]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ShipButton" type="Button" parent="VBox/TopRow" unique_id=625219835]
+unique_name_in_owner = true
+layout_mode = 2
+text = "SHIP"
+
+[node name="PatienceBar" type="ProgressBar" parent="VBox" unique_id=842744689]
+unique_name_in_owner = true
+layout_mode = 2
+show_percentage = false

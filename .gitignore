@@ -1,0 +1,12 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Audio files (not shared in the repository)
+sounds/
+
+# Web export output (has the sounds packed inside)
+build/
+
+# macOS
+.DS_Store
